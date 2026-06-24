@@ -20,6 +20,8 @@ export function createDb(databaseUrl = process.env.DATABASE_URL ?? "postgres://p
     max: 10,
     idle_timeout: 20,
     connect_timeout: 10,
+    // Supabase transaction-mode pooler does not support prepared statements.
+    prepare: false,
   });
 
   return drizzle(sql, { schema });

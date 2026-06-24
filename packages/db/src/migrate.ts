@@ -13,7 +13,11 @@ config({ path: resolve(here, "../../../.env"), override: false });
 config({ path: resolve(here, "../../../../.env"), override: false });
 
 const databaseUrl = process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/tfn";
-const sql = postgres(databaseUrl, { max: 1 });
+const sql = postgres(databaseUrl, {
+  max: 1,
+  // Supabase transaction-mode pooler does not support prepared statements.
+  prepare: false,
+});
 const db = drizzle(sql);
 
 await migrate(db, { migrationsFolder: "./drizzle" });
